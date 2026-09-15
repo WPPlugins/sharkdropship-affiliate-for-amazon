@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sharkdropship & affiliate for Amazon
  * Description: Amazon dropshipping & affiliate solution. Import products from Amazon to your WooCommerce store.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Sharkdropship Team
  * Contributors: sharkdropship
  * Text Domain: sharkdropship-affiliate-for-amazon
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'SHARAMAF_VERSION', '1.0.1' );
+define( 'SHARAMAF_VERSION', '1.0.2' );
 define( 'SHARAMAF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHARAMAF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SHARAMAF_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

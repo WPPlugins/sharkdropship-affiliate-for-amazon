@@ -2,17 +2,31 @@
 Contributors: sharkdropship, djamio1988
 Tags: amazon, dropshipping, woocommerce, ecommerce, product import
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Complete Amazon dropshipping solution for WordPress and WooCommerce. Import products, manage inventory, and automate your dropshipping business.
 
 == Description ==
+**🌐 🚀🚀 Links:**
+* **Website:** [SharkDropship.com](https://sharkdropship.com/)
+* **Go Pro:** [Upgrade to Premium](https://sharkdropship.com/)
+* **Chrome Extension:** [Download](https://chromewebstore.google.com/detail/sharkdropship-affiliate-f/lkdfdaconeeookejekfehcafogmbmcck)
 
-Sharkdropship for Amazon is a comprehensive dropshipping solution that allows you to import products directly from Amazon to your WooCommerce store. With our Chrome extension, you can import products with just one click and automatically extract all product data including images, prices, and descriptions.
+🚀🚀 Sharkdropship for Amazon is a comprehensive dropshipping solution that allows you to import products directly from Amazon to your WooCommerce store. With our Chrome extension, you can import products with just one click and automatically extract all product data including images, prices, and descriptions.
+
+🚀 Watch the full video tutorial
+[youtube https://youtu.be/CgBIHeCf9wM]
+
+
+🚀 How to use the chrome extension
+[youtube https://youtu.be/Cs-06Xtf_V4]
+
+
+
 
 = Key Features =
 
