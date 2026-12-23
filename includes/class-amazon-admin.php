@@ -14,6 +14,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Admin class
  */
 class SHARAMAF_Admin {
+
+    /**
+     * Minimum version of the Sharkdropship Chrome extension that stamps the
+     * detection marker on wp-admin pages (data-sharkdropship-extension).
+     */
+    const EXTENSION_MIN_VERSION = '3.6.2';
+
+    /**
+     * Chrome Web Store listing of the companion extension (Amazon).
+     */
+    const EXTENSION_STORE_URL = 'https://chromewebstore.google.com/detail/sharkdropship-affiliate-f/lkdfdaconeeookejekfehcafogmbmcck';
     
     /**
      * Constructor
@@ -57,6 +68,30 @@ class SHARAMAF_Admin {
             true
         );
         
+
+        // Live Chrome extension detection (status card at the top of the page).
+        // Vanilla JS, no dependencies: it only reads the marker the extension
+        // stamps on <html> and updates the card rendered by the admin page.
+        wp_enqueue_script(
+            'sharamaf-extension-status',
+            SHARAMAF_PLUGIN_URL . 'assets/js/extension-status.js',
+            array(),
+            SHARAMAF_VERSION,
+            true
+        );
+
+        wp_localize_script( 'sharamaf-extension-status', 'sharamafExtStatus', array(
+            'minVersion' => self::EXTENSION_MIN_VERSION,
+            'strings'    => array(
+                'checking' => esc_html__( 'Checking this browser for the Sharkdropship Chrome extension…', 'sharkdropship-affiliate-for-amazon' ),
+                'detected' => esc_html__( 'Extension detected ✓ — Sharkdropship extension version %s is active in this browser.', 'sharkdropship-affiliate-for-amazon' ),
+                'outdated' => esc_html__( 'Your extension is outdated — version %s detected. Please update to version %s or later so this plugin can work with it.', 'sharkdropship-affiliate-for-amazon' ),
+                'missing'  => sprintf( esc_html__( 'Extension not detected in this browser. Install it, or update it if you already have it — detection requires version %s or later.', 'sharkdropship-affiliate-for-amazon' ), self::EXTENSION_MIN_VERSION ),
+                'install'  => esc_html__( 'Install the Chrome extension', 'sharkdropship-affiliate-for-amazon' ),
+                'update'   => esc_html__( 'Update the Chrome extension', 'sharkdropship-affiliate-for-amazon' ),
+            ),
+        ) );
+
         wp_enqueue_style(
             'sharamaf-admin',
             SHARAMAF_PLUGIN_URL . 'assets/css/amazon-admin.css',
@@ -129,6 +164,23 @@ class SHARAMAF_Admin {
         ?>
         <div class="wrap">
             <h1 class="wp-heading-inline"><?php esc_html_e( 'Amazon Sharkdropship Dashboard', 'sharkdropship-affiliate-for-amazon' ); ?></h1>
+
+            <!-- Chrome extension status: live detection of the extension marker.
+                 The extension (3.6.2+) stamps data-sharkdropship-extension on <html>;
+                 assets/js/extension-status.js reads it and updates this card.
+                 Without JavaScript the card keeps its neutral "checking" state
+                 and never blocks the page. -->
+            <div class="sd-ext-status" id="sd-ext-status" data-state="checking" data-min-version="<?php echo esc_attr( self::EXTENSION_MIN_VERSION ); ?>">
+                <div class="sd-ext-status-dot" aria-hidden="true"></div>
+                <div class="sd-ext-status-body">
+                    <h2 class="sd-ext-status-title"><?php esc_html_e( 'Chrome extension', 'sharkdropship-affiliate-for-amazon' ); ?></h2>
+                    <p class="sd-ext-status-message"><?php esc_html_e( 'Checking this browser for the Sharkdropship Chrome extension…', 'sharkdropship-affiliate-for-amazon' ); ?></p>
+                </div>
+                <div class="sd-ext-status-actions" hidden>
+                    <a href="<?php echo esc_url( self::EXTENSION_STORE_URL ); ?>" target="_blank" rel="noopener" class="button button-primary sd-ext-status-cta"><?php esc_html_e( 'Install the Chrome extension', 'sharkdropship-affiliate-for-amazon' ); ?></a>
+                    <a href="https://sharkdropship.com" target="_blank" rel="noopener" class="sd-ext-status-link"><?php esc_html_e( 'See how it works at sharkdropship.com', 'sharkdropship-affiliate-for-amazon' ); ?></a>
+                </div>
+            </div>
             
             <?php if ( ! get_user_meta( get_current_user_id(), 'sharamaf_extension_notice_dismissed', true ) ) : ?>
             <!-- Chrome Extension Notice -->

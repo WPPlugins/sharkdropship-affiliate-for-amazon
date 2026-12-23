@@ -2,9 +2,9 @@
 Contributors: sharkdropship, djamio1988
 Tags: amazon, dropshipping, woocommerce, ecommerce, product import
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,8 @@ Complete Amazon dropshipping solution for WordPress and WooCommerce. Import prod
 * **Chrome Extension:** [Download](https://chromewebstore.google.com/detail/sharkdropship-affiliate-f/lkdfdaconeeookejekfehcafogmbmcck)
 
 🚀🚀 Sharkdropship for Amazon is a comprehensive dropshipping solution that allows you to import products directly from Amazon to your WooCommerce store. With our Chrome extension, you can import products with just one click and automatically extract all product data including images, prices, and descriptions.
+
+This plugin runs the store side of Sharkdropship for Amazon. The free Chrome extension is required to import products, and the two work together: connect the extension to your store once, then import from Amazon product pages. The dashboard shows live, at the top of the page, whether the extension is detected in your browser.
 
 🚀 Watch the full video tutorial
 [youtube https://youtu.be/CgBIHeCf9wM]
@@ -45,7 +47,7 @@ Complete Amazon dropshipping solution for WordPress and WooCommerce. Import prod
 
 = Installation =
 
-1. Upload the plugin files to the `/wp-content/plugins/amazon-sharkdropship-plugin` directory
+1. Upload the plugin files to the `/wp-content/plugins/sharkdropship-affiliate-for-amazon` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Install the Chrome extension for product import functionality
 4. Start importing products from Amazon!
@@ -61,7 +63,7 @@ The Chrome extension is required for product import functionality. It allows you
 
 == Installation ==
 
-1. Upload `amazon-sharkdropship-plugin` to the `/wp-content/plugins/` directory
+1. Upload `sharkdropship-affiliate-for-amazon` to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Install the Chrome extension for product import functionality
 4. Start importing products from Amazon!
@@ -75,6 +77,17 @@ The Chrome extension is required for product import functionality. It allows you
 
 == Changelog ==
 
+= 1.0.3 =
+* New: live Chrome extension status card at the top of the dashboard — see at a glance whether the extension is detected in your browser, and whether it needs an update.
+* Compatibility: WordPress 7.2 and WooCommerce 11.4, including a compatibility declaration for WooCommerce HPOS (custom order tables).
+* Fix: removed the Donate link from the plugin header (the page no longer exists).
+
+= 1.0.2 =
+* Maintenance and compatibility updates.
+
+= 1.0.1 =
+* Maintenance and compatibility updates.
+
 = 1.0.0 =
 * Initial release
 * Basic product import functionality
@@ -83,6 +96,9 @@ The Chrome extension is required for product import functionality. It allows you
 * WooCommerce integration
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Adds the live Chrome extension status card to the dashboard and declares compatibility with WordPress 7.2, WooCommerce 11.4 and HPOS.
 
 = 1.0.1 =
 Initial release of Sharkdropship for Amazon. 

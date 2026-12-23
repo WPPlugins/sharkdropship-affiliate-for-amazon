@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sharkdropship & affiliate for Amazon
  * Description: Amazon dropshipping & affiliate solution. Import products from Amazon to your WooCommerce store.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Sharkdropship Team
  * Contributors: sharkdropship
  * Text Domain: sharkdropship-affiliate-for-amazon
@@ -11,13 +11,12 @@
  * Author URI: https://sharkdropship.com
  * Icon: assets/images/plugin-icon.svg
  * Requires at least: 5.0
- * Tested up to: 6.8
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * WC requires at least: 5.0
- * WC tested up to: 8.0
+ * WC tested up to: 11.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Donate link: https://sharkdropship.com/donate
  *
  * @package Sharkdropship_Amazon_WooCommerce
  */
@@ -28,10 +27,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'SHARAMAF_VERSION', '1.0.2' );
+define( 'SHARAMAF_VERSION', '1.0.3' );
 define( 'SHARAMAF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHARAMAF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SHARAMAF_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+
+// Declare compatibility with WooCommerce HPOS (custom order tables).
+// The plugin only reads orders through the wc_get_orders() / wc_get_order()
+// APIs, which are HPOS-safe.
+add_action( 'before_woocommerce_init', function() {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+    }
+} );
 
 // Main plugin class
 class SHARAMAF_Plugin {
